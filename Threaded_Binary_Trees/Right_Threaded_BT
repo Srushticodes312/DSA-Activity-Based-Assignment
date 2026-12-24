@@ -1,0 +1,109 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *left, *right;
+    int rthread;
+};
+
+struct node* create(int data)
+{
+    struct node *newnode;
+    newnode = (struct node*)malloc(sizeof(struct node));
+
+    newnode->data = data;
+    newnode->left = NULL;
+    newnode->right = NULL;
+    newnode->rthread = 1;
+
+    return newnode;
+}
+
+void insert(struct node **root, int data)
+{
+    struct node *ptr = *root, *par = NULL;
+    struct node *newnode;
+
+    while(ptr != NULL)
+    {
+        par = ptr;
+
+        if(data < ptr->data)
+        {
+            if(ptr->left == NULL)
+                break;
+            ptr = ptr->left;
+        }
+        else
+        {
+            if(ptr->rthread == 1)
+                break;
+            ptr = ptr->right;
+        }
+    }
+
+    newnode = create(data);
+
+    if(par == NULL)
+        *root = newnode;
+
+    else if(data < par->data)
+    {
+        newnode->right = par;
+        par->left = newnode;
+    }
+    else
+    {
+        newnode->right = par->right;
+        par->right = newnode;
+        par->rthread = 0;
+    }
+}
+
+void inorder(struct node *root)
+{
+    struct node *ptr = root;
+
+    if(ptr == NULL)
+        return;
+
+    while(ptr->left != NULL)
+        ptr = ptr->left;
+
+    while(ptr != NULL)
+    {
+        printf("%d ", ptr->data);
+
+        if(ptr->rthread == 1)
+            ptr = ptr->right;
+        else
+        {
+            ptr = ptr->right;
+
+            while(ptr != NULL && ptr->left != NULL)
+                ptr = ptr->left;
+        }
+    }
+}
+int main()
+{
+    struct node *root = NULL;
+    int n, i, data;
+
+    printf("Enter number of nodes: ");
+    scanf("%d", &n);
+
+    for(i = 0; i < n; i++)
+    {
+        printf("Enter data: ");
+        scanf("%d", &data);
+        insert(&root, data);
+    }
+
+    printf("Inorder Traversal: ");
+    inorder(root);
+
+    return 0;
+}
