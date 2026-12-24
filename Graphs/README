@@ -1,0 +1,70 @@
+1. GRAPH TRAVERSAL USING BFS (BREADTH FIRST SEARCH)
+
+Problem Statement:
+Write a C program to represent a graph using an Adjacency Matrix and perform Breadth First Search (BFS) traversal starting from a given vertex using a Queue.
+
+Algorithm:
+1. Start the program.
+2. Read the number of vertices.
+3. Read the adjacency matrix of the graph.
+4. Initialize all vertices as unvisited.
+5. Read the starting vertex.
+6. Mark the starting vertex as visited and insert it into the Queue.
+7. Repeat until the Queue becomes empty:
+   - Remove a vertex from the front of the Queue.
+   - Display the vertex.
+   - Check all adjacent vertices.
+   - If an adjacent vertex is unvisited, mark it as visited and insert it into the Queue.
+8. Stop the program.
+
+Sample Input:
+5
+0 1 1 0 0
+1 0 0 1 1
+1 0 0 0 0
+0 1 0 0 0
+0 1 0 0 0
+0
+
+Sample Output:
+BFS Traversal: 0 1 2 3 4
+
+Space Complexity: O(V²) including the adjacency matrix; auxiliary space is O(V).
+
+Time Complexity: O(V²), where V is the number of vertices, because the adjacency matrix is scanned for every visited vertex.
+
+  
+2. GRAPH TRAVERSAL USING DFS (DEPTH FIRST SEARCH)
+
+Problem Statement:
+Write a C program to represent a graph using an Adjacency Matrix and perform Depth First Search (DFS) traversal starting from a given vertex using recursion.
+
+Algorithm:
+1. Start the program.
+2. Read the number of vertices.
+3. Read the adjacency matrix of the graph.
+4. Initialize all vertices as unvisited.
+5. Read the starting vertex.
+6. Call the DFS function with the starting vertex.
+7. Mark the current vertex as visited and display it.
+8. Check all adjacent vertices.
+9. If an adjacent vertex is unvisited, recursively call DFS for that vertex.
+10. Continue until all reachable vertices are visited.
+11. Stop the program.
+
+Sample Input:
+5
+0 1 1 0 0
+1 0 0 1 1
+1 0 0 0 0
+0 1 0 0 0
+0 1 0 0 0
+0
+
+Sample Output:
+DFS Traversal: 0 1 3 4 2
+
+Space Complexity: O(V²) including the adjacency matrix; auxiliary space is O(V) for the visited array and recursion stack.
+
+Time Complexity: O(V²), where V is the number of vertices, because the adjacency matrix is scanned for every visited vertex.
+e from the given starting vertex. For a disconnected graph, additional traversal is needed to visit every component.
