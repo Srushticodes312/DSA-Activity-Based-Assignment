@@ -1,0 +1,72 @@
+1. Hashing using Linear Probing
+
+Problem Statement:
+Write a C program to implement hashing using the linear probing technique to resolve collisions and display the hash table.
+
+Algorithm:
+1. Initialize all hash table locations to -1.
+2. Read the number of elements and keys.
+3. Calculate the hash index using key % SIZE.
+4. If the location is occupied, check the next location using (index + 1) % SIZE.
+5. Repeat until an empty location is found.
+6. Insert the key and display the hash table.
+
+Sample Input:
+5
+10 20 30 15 25
+
+Sample Output:
+Hash Table:
+Index 0 : 10
+Index 1 : 20
+Index 2 : 30
+Index 3 : -1
+Index 4 : -1
+Index 5 : 15
+Index 6 : 25
+Index 7 : -1
+Index 8 : -1
+Index 9 : -1
+
+Time Complexity:
+ Best/Average: O(1) expected per insertion
+ Worst: O(n) per insertion
+
+Space Complexity: O(SIZE) for the hash table.
+
+
+2. Hashing using Quadratic Probing
+
+Problem Statement:
+Write a C program to implement hashing using the quadratic probing technique to resolve collisions and display the hash table.
+
+Algorithm:
+1. Initialize all hash table locations to -1.
+2. Read the number of elements and keys.
+3. Calculate the hash index using key % SIZE.
+4. If the location is occupied, calculate the next index using (index + i*i) % SIZE.
+5. Increase i and repeat until an empty location is found.
+6. Insert the key and display the hash table.
+
+Sample Input:
+5
+10 20 30 15 25
+
+Sample Output:
+Hash Table:
+Index 0 : 10
+Index 1 : 20
+Index 2 : -1
+Index 3 : 30
+Index 4 : 15
+Index 5 : -1
+Index 6 : 25
+Index 7 : -1
+Index 8 : -1
+Index 9 : -1
+
+Time Complexity:
+ Best/Average: O(1) expected per insertion
+ Worst: O(n) per insertion
+
+Space Complexity: O(SIZE) for the hash table.
